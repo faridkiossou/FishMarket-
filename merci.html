@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Merci pour votre commande</title>
+  <link rel="stylesheet" href="merci.html">
+  <style>
+    body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #1e2a78, #5f27cd);
+}
+
+/* SECTION PLEIN ÉCRAN */
+.merci-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 15px;
+}
+
+/* CARD PLUS GRANDE */
+.merci-container {
+  background: #fff;
+  width: 100%;
+  max-width: 550px; /* AVANT 500px */
+  padding: 45px 35px; /* PLUS D’ESPACE */
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+/* ICÔNE */
+.icon-check {
+  width: 70px;
+  height: 70px;
+  background: #5f27cd;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 25px;
+}
+
+/* TITRE PLUS LISIBLE */
+.merci-container h1 {
+  color: #5f27cd;
+  margin-bottom: 20px;
+  font-size: 1.9rem;
+}
+
+/* TEXTE PLUS GRAND */
+.message {
+  font-size: 1.05rem;
+  color: #444;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+/* BLOC INFOS */
+.infos {
+  background: #f5f4ff;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  font-size: 1rem;
+}
+
+.infos a {
+  color: #5f27cd;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* BOUTON */
+.btn-retour {
+  display: inline-block;
+  padding: 14px 32px;
+  background: #5f27cd;
+  color: #fff;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+.btn-retour:hover {
+  background: #1e2a78;
+}
+
+/* NOTE */
+.note {
+  margin-top: 25px;
+  font-size: 0.9rem;
+  color: #777;
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .merci-container {
+    padding: 35px 22px;
+  }
+
+  .merci-container h1 {
+    font-size: 1.6rem;
+  }
+}
+  </style>
+</head>
+<body>
+
+<section class="merci-section">
+  <div class="merci-container">
+
+    <div class="icon-check">✓</div>
+
+    <h1>Merci pour votre commande !</h1>
+
+    <p class="message">
+      Votre commande a été reçue avec succès.  
+      Notre équipe vous contactera très rapidement pour la confirmation
+      et les détails de livraison.
+    </p>
+
+    <div class="infos">
+      <p>📞 Besoin d’aide immédiate ?</p>
+      <p>
+        Contactez-nous sur 
+        <a href="https://wa.me/22990000000" target="_blank">WhatsApp</a> 
+        ou 
+        <a href="https://www.facebook.com/PoissonFraisCotonou" target="_blank">Facebook</a>
+      </p>
+    </div>
+
+    <a href="index.html" class="btn-retour">
+      Retour au site
+    </a>
+
+    <p class="note">
+      🐟 Poissons frais • Service fiable • Satisfaction garantie
+    </p>
+
+  </div>
+</section>
+
+</body>
+</html>

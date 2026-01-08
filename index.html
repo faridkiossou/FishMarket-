@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FishMarket+</title>
+
+<style>
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height:1.6;
+    background:#fff;
+}
+
+/* CONTAINER */
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* IMAGES */
+img{
+    max-width:100%;
+    height:auto;
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(135deg, rgb(127,127,207), #6a5acd);
+    color:white;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.header-content{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 20px;
+}
+
+/* LOGO ANIMATION */
+.logo{
+    font-size:26px;
+    font-weight:bold;
+    animation:logoPulse 2.5s infinite;
+}
+
+@keyframes logoPulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+    100%{transform:scale(1);}
+}
+
+/* MENU */
+nav{
+    display:flex;
+    gap:15px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ffd6e7;
+}
+   /* Navigation normale */
+    nav {
+      display: flex;
+      gap: 15px;
+    }
+
+
+/* MENU MOBILE */
+.menu-icon{
+    display:block;
+    font-size:28px;
+    cursor:pointer;
+}
+#menu-toggle{
+    display:none;
+}
+nav.responsive{
+        display:none;
+        position:absolute;
+        top:65px;
+        right:20px;
+        background:#6a5acd;
+        flex-direction:column;
+        padding:15px;
+        border-radius:10px;
+        animation:fadeIn 0.5s ease;
+    }
+    
+    
+    #menu-toggle:checked + label + nav.responsive{
+        display:flex;
+    
+
+    .menu-icon{
+        display:block;
+    }
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(-10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* HERO */
+.hero{
+    text-align:center;
+    padding:60px 20px;
+    background:#ffe6f0;
+}
+
+.hero h1{
+    font-size:32px;
+    color:#6a5acd;
+    animation:textSlide 1.2s ease;
+}
+
+.hero p{
+    margin-top:10px;
+    font-size:18px;
+    animation:fadeIn 2s ease;
+}
+
+@keyframes textSlide{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* SECTIONS */
+section{
+    padding:60px 20px;
+}
+
+section h2{
+    text-align:center;
+    color:#6a5acd;
+    margin-bottom:25px;
+}
+
+/* TEXTE ANIMÉ */
+.glow-typing{
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 5px #ffb6c1;}
+    to{text-shadow:0 0 15px #ff69b4;}
+}
+
+/* PRODUITS */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    border-radius:15px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.03);
+}
+
+.card h3{
+    margin:10px 0;
+    color:#6a5acd;
+}
+
+/* COMMANDE */
+.commande{
+    background:#ffe6f0;
+    text-align:center;
+}
+
+.commande form{
+    max-width:420px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.commande input,
+.commande textarea{
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+.commande button{
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#6a5acd;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.commande button:hover{
+    background:#483d8b;
+}
+
+
+
+/* FOOTER */
+footer{
+    background:#6a5acd;
+    color:white;
+    text-align:center;
+    padding: 15px ;
+    font-family: "Georgia", serif;
+}
+.footer-container{
+    
+    margin: auto;
+}
+.footer-title{
+    color: #000208;
+    font-size: 36px;
+    
+    text-align: center;
+}
+.footer-subtitle{
+    color: #000208;
+    font-size: 26px;
+    
+    text-align: left;
+}
+.footer-line{
+    width: 80px;
+    border: 1px solid #000208;
+    text-align: left;
+}
+.footer-line.small{
+width: 60px;
+}
+.footer-text{
+    font-size: 16px;
+    line-height: 1.7;
+    text-align: left;
+}
+.footer-bottom{
+    
+    border-top: 1px solid rgba(255,255,255,0.2);
+    font-size: 14px; 
+}
+.contact{
+    background-color: #6a5acd
+}
+/* RESPONSIVE TEXTE */
+@media(max-width:480px){
+    .hero h1{
+        font-size:24px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+}
+.glow-typing{
+    color: #6a5acd;
+    text-align: center;
+}
+
+
+.glow-typing{
+    font-family: Arial, Helvetica, sans-serif;
+    animation: fadeIn 5s forwards;
+    opacity: 0;
+}
+@keyframes fadeIn {
+    from{ opacity: 0; }
+    to{ opacity: 1; }
+}  
+#paragraphe{
+    color: #6a5acd;
+    animation: bounce 1.5s infinite ;
+}
+@keyframes bounce{
+    0%, 100% { transform: translateY(0);}
+    50% { transform: translateY(-20px); }
+}                                                 
+
+.marquee-container{
+    width: 100%;
+    overflow: hidden;
+}
+ .animation1{
+white-space: nowrap;
+display: inline-block;
+animation: scroll 5s linear infinite;
+
+}
+
+@keyframes scroll {
+from{transform: translateX(100vw);}
+to{transform: translateX(-100%);
+}
+}
+.animation2{
+white-space: nowrap;
+display: inline-block;
+animation: scroll 5s linear infinite;
+
+}
+@keyframes scroll {
+    from{transform: translateX(100vw);}
+to{transform: translateX(-100%);
+}
+}
+.animation3{
+    white-space: nowrap;
+display: inline-block;
+animation: scroll 5s linear infinite;
+
+}
+@keyframes scroll {
+from{transform: translateX(100vw);}
+to{transform: translateX(-100%);
+}
+}
+
+      .menu-icon {
+        display: block;
+      }
+    
+
+    .fade-in {
+      opacity: 0;
+      animation: fadeIn 1.2s forwards;
+    }
+    @keyframes fadeIn{
+      to{
+        opacity: 1;
+      }
+    }
+
+    
+    .menu-icon {
+        transition: 1s;
+    }
+
+    #menu-toggle:checked + label.menu-icon {
+        transform: rotate(90deg);
+    }
+.footer {
+  background: linear-gradient(135deg, #0a3d62, #0fbcf9);
+  color: #fff;
+  padding: 50px 20px 0;
+  font-family: Arial, sans-serif;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-box h3 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #feca57;
+}
+
+.footer-box p {
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.footer-box ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-box ul li {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.footer-box a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer-box a:hover {
+  color: #feca57;
+}
+
+.socials a {
+  display: inline-block;
+  margin-right: 10px;
+  background: #fff;
+  color: #0a3d62;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.socials a:hover {
+  background: #feca57;
+  color: #000;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.2);
+  font-size: 13px;
+}
+
+    .horaires-section {
+  background-color: #f7f6fb; /* fond clair */
+  padding: 50px 20px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.horaires-container h2 {
+  color: #5f27cd; /* violet foncé */
+  font-size: 28px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.horaires-container h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background-color: #a29bfe; /* violet clair */
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+.horaires-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 30px 20px;
+  max-width: 400px;
+  margin: 20px auto 0;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.horaires-card .invite {
+  color: #5f27cd;
+  font-weight: bold;
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.horaires-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.horaires-card ul li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 16px;
+  color: #333;
+}
+
+.horaires-card ul li span:first-child {
+  font-weight: 600;
+  color: #5f27cd;
+}
+
+.horaires-card ul li span:last-child {
+  font-weight: 500;
+  color: #a29bfe;
+}
+
+@media screen and (max-width: 500px) {
+  .horaires-card {
+    padding: 20px 15px;
+  }
+  .horaires-card ul li {
+    font-size: 14px;
+  }
+  .horaires-container h2 {
+    font-size: 22px;
+  }
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-content">
+    <div class="logo">🐟 FishMarket+</div>
+
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-icon">&#9776;</label>      
+
+    <nav class="responsive">
+        <a href="#apropos">À propos</a>
+        <a href="#produits">Nos poissons</a>
+        <a href="#commande">Commander</a>
+        <a href="#contact">Plus d'infos</a>
+    </nav>
+</div>
+</header>
+
+<section class="hero">
+<h1>Bienvenue sur FishMarket+</h1>
+<p id="paragraphe">Les meilleurs poissons frais pour votre table</p>
+</section>
+
+<div class="marquee-container">
+<section id="apropos">
+<h2 class="animation1" style="font-size: 60px;">À propos</h2>
+<p class="glow-typing">    
+</div>
+
+
+<br><p class="glow-typing">FishMarket+ est une entreprise spécialisée dans la vente de poissons frais, issus de piscicultures controlées et de fournisseurs de confiance. Notre mission est simple : offrir chaque jour à nos clients des produits de haute qualité, propres, bien conservés et prêts à être cuisinés. Nous comprenons que le poisson est un aliment essentiel dans de nombreux foyers, et c'est pourquoi nous mettons un point d'honneur à garantir la fraîcheur dès la sortie de l'eau jusqu'à la livraison.</p> 
+<p class="glow-typing">Notre équipe travaille avec passion pour sélectionner les meilleurs poissons, qu'ils soient destinés à vos repas quotidiens, vos évènements, vos restaurants ou vos commerces. Chaque produit est manipulé avec soin dans le respect strict des normes d'hygiène. Nous contrôlons régulièrement la qualité de l'eau, la croissance des poissons et leur alimentation pour garantir un goût naturel, une chair ferme et un excellent apport nutritionnel.</p>
+<p class="glow-typing">Notre objectif n'est pas seulement de vendre du poisson, mais d'établir une relation de confiance avec chaque client. Sur ce site, vous pouvez consulter nos variétés de poissons, passer des commandes en toute sécurité et obtenir des conseils pour bien conserver et cuisiner vos produits. FishMarket+ est bien plus qu'un service : c'est une expérience fiable, rapide et agréable pour tous les amoureux de poissons frais. </p>
+</p>
+</section>
+<div class="marquee-container">
+    <section id="produits">
+<h2 class="animation2 " style="font-size: 60px;">Nos poissons</h2>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <h3 style="text-align: center;">Tilapia</h3>
+        <img src="/poisson-oreochromis-nilotica-isolé-sur-fond-blanc.jpg" alt="Tilapia">
+        <p style="text-align: center;">2500 FCFA / kg</p>
+    </div>
+    <div class="card">
+        <h3 style="text-align: center;">Silure</h3>
+        <img src="/istockphoto-525859925-612x612.jpg" alt="Silure">
+        <p style="text-align: center;">3000 FCFA / kg</p>
+    </div>
+    <div class="card">
+        <h3 style="text-align: center;">Carpe</h3>
+        <img src="/gettyimages-157331791-612x612.jpg" alt="Carpe">
+        <p style="text-align: center;">2800 FCFA / kg</p>
+    </div>
+    <div class="card">
+        <h3 style="text-align: center;">Sardinelle</h3>
+        <img src="/360_F_1426580142_VOhFpn7ieP0S2Oxgz6nGQERmM9QC3iHa.jpg" alt="Sardinelle">
+        <p style="text-align: center;">2800 FCFA / kg</p>
+    </div>
+    <div class="card">
+        <h3 style="text-align: center;">Thon</h3>
+        <img src="/46517.jpg" alt="Thon">
+        <p style="text-align: center;">2800 FCFA / kg</p>
+    </div>
+    <div class="card">
+        <h3 style="text-align: center;">Mullet</h3>
+        <img src="/mullet-isolated-on-white-background-260nw-1826238785.jpg" alt="Mullet">
+        <p style="text-align: center;">2800 FCFA / kg</p>
+    </div>
+    <div class="card">
+        <h3 style="text-align: center;">Maquereau</h3>
+        <img src="/70659572-frais-maquereau-sur-blanc-contexte-pret-pour-delicieux-recettes-et-culinaire-les-creations-photo.jpg" alt="Maquereau">
+        <p style="text-align: center;">2800 FCFA / kg</p>
+    </div>
+    <div class="card">
+        <h3 style="text-align: center;">Crevette</h3>
+        <img src="/70659572-frais-maquereau-sur-blanc-contexte-pret-pour-delicieux-recettes-et-culinaire-les-creations-photo.jpg" alt="Crevette">
+        <p style="text-align: center;">2800 FCFA / kg</p>
+    </div>
+    <div class="card">
+        <h3 style="text-align: center;">Mademoiselle</h3>
+        <img src="/d0afe4_096d1700189845648fd2b3b8387b329b~mv2.jpg" alt="Mademoiselle">
+        <p style="text-align: center;">2800 FCFA / kg</p>
+    </div>
+    
+</div>
+</section>
+
+<section class="horaires-section">
+  <div class="horaires-container">
+    <h2>Nos Horaires d'Ouverture</h2>
+    <div class="horaires-card">
+      <p class="invite">Venez acheter vos poissons</p>
+      <ul>
+        <li><span>Lundi</span> <span>08h00 – 22h00</span></li>
+        <li><span>Mardi</span> <span>08h00 – 22h00</span></li>
+        <li><span>Mercredi</span> <span>08h00 – 22h00</span></li>
+        <li><span>Jeudi</span> <span>08h00 – 22h00</span></li>
+        <li><span>Vendredi</span> <span>08h00 – 22h00</span></li>
+        <li><span>Samedi</span> <span>08h00 – 22h00</span></li>
+        <li><span>Dimanche</span> <span>09h00 - 20h00</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+
+<div class="marquee-container">
+    <section id="commande" class="commande">
+<h2 class="animation3" style="font-size: 60px">Passer une commande</h2>
+
+<form name="commande" method="POST" data-netlify="true" action="/merci.html" netlify-honeypot="bot-field">
+      <!-- IMPORTANT pour Netlify -->
+      <input type="hidden" name="form-name" value="commande">
+     
+
+<form>
+<input type="text" name="Nom complet" placeholder="Nom complet" required>
+<input type="tel" name="Téléphone" placeholder="Téléphone" required>
+<textarea name="commande" placeholder="Votre commande"></textarea>
+<button>Envoyer</button>
+</form>
+</section>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-box">
+      <h3>🐟 FishMarket+</h3>
+      <p>
+        Nous proposons des poissons frais, de qualité,
+        directement du port à votre table.
+      </p>
+    </div>
+
+    <div class="footer-box">
+      <h3>📞 Contact</h3>
+      <ul>
+        <li>Téléphone : +229 90 00 00 00</li>
+        <li>Email : fishmarket+@gmail.com</li>
+        <li>Lieu : Cotonou, Bénin</li>
+      </ul>
+    </div>
+
+    
+
+    <div class="footer-box">
+      <h3>🌍 Suivez-nous</h3>
+      <div class="socials">
+        <a href="https://www.facebook.com" target="_blank"><img src="/BackgroundEraser_20260106_121056416.png" alt="Facebook" width="50"></a>
+        <a href="https://wa.me/22992953506?text=Salut%20je%20veux%20passer%20une%20commande" target="_blank"><img src="BackgroundEraser_20260106_121044249.png" alt="Whatsapp" width="50"></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 FishMarket+ – Tous droits réservés
+  </div>
+</footer>
+
+
+</body>
+</html>
